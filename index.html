@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#101a1b"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="description" content="PROJECT TITAN procedural open-world exploration engine"/>
+  <link rel="manifest" href="./manifest.json"/>
+  <title>PROJECT TITAN</title>
+</head>
+<body>
+  <div id="app">
+    <div id="viewport"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark"></span><span>PROJECT <b>TITAN</b></span></div>
+      <div class="topbar-status"><span id="world-status">GENERATING WORLD</span><span class="status-dot"></span></div>
+    </header>
+    <section class="hud">
+      <div class="hud-card"><span class="hud-label">POSITION</span><strong id="coordinates">X 0 · Z 0</strong></div>
+      <div class="hud-card"><span class="hud-label">PERFORMANCE</span><strong id="fps">-- FPS</strong></div>
+      <div class="hud-card"><span class="hud-label">BIOME</span><strong id="biome">UNKNOWN</strong></div>
+      <div class="hud-card"><span class="hud-label">WORLD SEED</span><strong id="seed">TITAN-001</strong></div>
+    </section>
+    <div id="touch-controls" aria-label="Touch movement controls">
+      <button data-move="forward">▲</button>
+      <div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+      <button data-move="sprint">RUN</button>
+    </div>
+    <nav class="toolbar">
+      <button id="map-toggle">MAP</button>
+      <button id="settings-toggle">SETTINGS</button>
+      <button id="pause-toggle">PAUSE</button>
+    </nav>
+    <section id="map-panel" class="panel" hidden>
+      <div class="panel-head"><b>WORLD ATLAS</b><button data-close="map-panel">×</button></div>
+      <canvas id="world-map" width="512" height="512"></canvas>
+      <p>Procedural biome overview · tap map to navigate</p>
+    </section>
+    <section id="settings-panel" class="panel" hidden>
+      <div class="panel-head"><b>EXPLORATION SETTINGS</b><button data-close="settings-panel">×</button></div>
+      <label>Graphics preset <select id="graphics"><option>LOW</option><option selected>MEDIUM</option><option>HIGH</option></select></label>
+      <label>World seed <input id="seed-input" value="TITAN-001" maxlength="32"/></label>
+      <button id="regenerate">GENERATE NEW WORLD</button>
+      <p>Use WASD / arrow keys or touchscreen controls. Click the scene to capture mouse look.</p>
+    </section>
+    <div id="error-panel" role="alert" hidden></div>
+  </div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
